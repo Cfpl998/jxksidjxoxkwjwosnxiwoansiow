@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>少萝社区 - 应用托管</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        // 水仙同款蓝紫渐变
+                        water: '#4F46E5', 
+                        light: '#8B5CF6',
+                        dark: '#111827',
+                    },
+                    fontFamily: {
+                        sans: ['PingFang SC', 'Helvetica Neue', 'Arial', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto { content-visibility: auto; }
+            .card-shadow { box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3); }
+            .text-shadow { text-shadow: 0 2px 4px rgba(0,0,0,0.8); }
+            /* 水仙同款背景渐变 */
+            .bg-narcissus { background: linear-gradient(135deg, #2c3e50 0%, #4a0e8c 100%); }
+        }
+    </style>
+</head>
+<!-- 背景色：纯黑/深蓝，匹配移动端全屏体验 -->
+<body class="bg-dark text-white font-sans">
+
+    <!-- ==================================
+    1. 顶部头部背景 + 状态栏（高仿手机效果）
+    =================================== -->
+    <div class="relative w-full h-screen overflow-y-auto scrollbar-hide">
+        <!-- 沉浸式背景 -->
+        <div class="w-full h-[40vh] bg-narcissus relative">
+            <!-- 这里可以放你的背景图，也可以用渐变 -->
+            <div class="absolute inset-0 bg-black/40"></div>
+            <div class="absolute top-0 left-0 right-0 p-4 flex justify-between items-center text-sm z-10">
+                <i class="fa-solid fa-angle-left"></i>
+                <span>应用详情</span>
+                <i class="fa-solid fa-ellipsis"></i>
+            </div>
+        </div>
+
+        <!-- ==================================
+        2. 核心内容区（下沉 -20 位置）
+        =================================== -->
+        <div class="container mx-auto px-4 -mt-20 relative z-20">
+            
+            <!-- 应用图标 + 名称 + 下载按钮 -->
+            <div class="flex flex-col items-center mb-6">
+                <!-- 应用图标 (高仿水仙的花瓣Logo) -->
+                <div class="w-24 h-24 rounded-2xl bg-gradient-to-br from-water to-light flex items-center justify-center card-shadow mb-4 border-4 border-dark">
+                    <!-- 这里替换为你的Logo图片 -->
+                    <i class="fa-solid fa-snowflake text-4xl text-white"></i>
+                </div>
+                <h1 class="text-3xl font-bold text-shadow mb-1">少萝社区</h1>
+                <p class="text-gray-300 text-sm mb-6">多元兴趣交流平台</p>
+                
+                <!-- 👇 核心下载功能：点击直接跳转链接 👇 -->
+                <a href="https://a24fa49c.k-vault-6xf.pages.dev/file/BQACAgUAAyEGAATgVttGAAMMabVfVBQBhEvr97UqPNzYF-CWyqsAAnUcAAKLCqhVDANOPIwAATn6OgQ.apk" target="_blank" 
+                   class="bg-gradient-to-r from-water to-light hover:from-water/90 hover:to-light/90 
+                          text-white font-bold py-3 px-10 rounded-full card-shadow transition transform hover:scale-105">
+                    <i class="fa-solid fa-download mr-2"></i> 立即下载
+                </a>
+            </div>
+
+            <!-- ==================================
+            3. 应用介绍（高仿水仙 应用介绍模块）
+            =================================== -->
+            <div class="bg-gray-800/50 backdrop-blur-md rounded-2xl p-5 card-shadow mb-6">
+                <h2 class="text-lg font-bold mb-3 flex items-center">
+                    <i class="fa-solid fa-circle-info text-wechat mr-2"></i> 应用介绍
+                </h2>
+                <div class="text-gray-300 space-y-2 text-sm leading-relaxed">
+                    <p>SL社区是一个汇聚多元兴趣的专属栖息地，为热爱创作、分享、探索的你打造专属空间。</p>
+                    <p>这里汇集了各种，少萝，萝莉的视频写真可以私信和公共交流 可以在论坛 用网盘转存的方式发布你的少萝萝莉白虎视频/图片写真 但是进入社区后 必须要看社区的公告</p>
+                </div>
+            </div>
+
+            <!-- ==================================
+            4. 版本日志 / 运营日志（高仿水仙 版本介绍）
+            =================================== -->
+            <div class="bg-gray-800/50 backdrop-blur-md rounded-2xl p-5 card-shadow mb-6">
+                <h2 class="text-lg font-bold mb-3 flex items-center">
+                    <i class="fa-solid fa-history text-water mr-2"></i> 版本日志
+                </h2>
+                <div class="text-gray-300 space-y-1.5 text-sm">
+                    <p class="flex items-start"><span class="text-wechat mr-2">v</span> 当前版本：v1.8.0</p>
+                    <p class="flex items-start"><span class="text-wechat mr-2">v</span> 更新内容:清除违规漏的图片，优化下载体验</p>
+                    <p class="flex items-start"><span class="text-wechat mr-2">v</span> 适配系统：Android</p>
+                </div>
+
+                <h3 class="text-md font-semibold mt-5 mb-2 flex items-center">
+                    <i class="fa-solid fa-chart-line text-yellow-400 mr-2"></i> 运营数据
+                </h3>
+                <div class="text-gray-300 space-y-1.5 text-sm">
+                    <p>启动总量：1000+</p>
+                    <p>注册总量：988+</p>
+                    <p>今日下载：82</p>
+                </div>
+            </div>
+
+            <!-- ==================================
+            5. 应用截图（高仿水仙 截图展示）
+            =================================== -->
+            <div class="bg-gray-800/50 backdrop-blur-md rounded-2xl p-5 card-shadow mb-20">
+                <h2 class="text-lg font-bold mb-3 flex items-center">
+                    <i class="fa-solid fa-images text-pink-400 mr-2"></i> 应用截图
+                </h2>
+                <div class="grid grid-cols-2 gap-3">
+                    <!-- 替换为你的实际截图 -->
+                    <img src="https://picsum.photos/id/0/400/800" alt="截图1" class="rounded-lg w-full h-auto object-cover border border-gray-700">
+                    <img src="https://picsum.photos/id/1/400/800" alt="截图2" class="rounded-lg w-full h-auto object-cover border border-gray-700">
+                    <img src="https://picsum.photos/id/2/400/800" alt="截图3" class="rounded-lg w-full h-auto object-cover border border-gray-700">
+                    <img src="https://picsum.photos/id/3/400/800" alt="截图4" class="rounded-lg w-full h-auto object-cover border border-gray-700">
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
